@@ -11,8 +11,9 @@
     <title>문의 게시판 | 천안 주차</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../style.css?theme=black-v1" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" /></noscript>
+    <link rel="stylesheet" href="../style.min.css?v=20261225" />
     <script src="board.js" defer></script>
   </head>
   <body>
@@ -70,6 +71,7 @@
           <div class="inquiry-skeleton" aria-hidden="true"><span class="skeleton-chip"></span><span class="skeleton-title"></span><span class="skeleton-line"></span><span class="skeleton-line short"></span></div>
           <div class="inquiry-skeleton" aria-hidden="true"><span class="skeleton-chip"></span><span class="skeleton-title"></span><span class="skeleton-line"></span><span class="skeleton-line short"></span></div>
         </div>
+        <nav id="inquiry-pagination" class="inquiry-pagination" aria-label="문의 목록 쪽 이동" hidden></nav>
         <div id="inquiry-empty" class="inquiry-empty" hidden><span class="empty-mark" aria-hidden="true"></span><h3>아직 등록된 문의가 없어요</h3><p>궁금한 점을 첫 문의로 남겨 주세요.</p></div>
       </section>
     </main>

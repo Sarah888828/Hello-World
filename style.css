@@ -1559,3 +1559,10 @@ button, .nav-link, .location-pill, .detail-button, .distance-map-link, .map-poin
   .skeleton-chip::after, .skeleton-title::after, .skeleton-line::after { animation: none !important; display: none; }
   .load-more-button { transition: none !important; }
 }
+/* Inquiry board: 10 posts per page. */
+.inquiry-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 16px; }
+.inquiry-pagination[hidden], .inquiry-empty[hidden] { display: none; }
+.pagination-button { min-width: 36px; min-height: 36px; padding: 0 10px; border: 1px solid #3c3d36; border-radius: var(--radius-control); background: #141512; color: #d0cec4; cursor: pointer; font-size: 12px; font-weight: 600; transition: border-color .18s, background .18s; }
+.pagination-button:hover:not(:disabled), .pagination-button:focus-visible { border-color: #a9b986; outline: none; }
+.pagination-button.is-current { border-color: #d4e19f; background: #d4e19f; color: #171812; }
+.pagination-button:disabled { cursor: default; opacity: .4; }

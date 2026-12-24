@@ -14,6 +14,9 @@ const SECURITY_HEADERS = {
 function secure(response) {
   const headers = new Headers(response.headers);
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) headers.set(name, value);
+  // Cloudflare Pages adds a wildcard CORS header to static assets by default. All of this
+  // site's pages and APIs are only called from the same origin, so drop it everywhere.
+  headers.delete("Access-Control-Allow-Origin");
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
@@ -134,6 +137,18 @@ async function route(request, env, context) {
 
     if (url.pathname === "/nav.js") {
       return env.ASSETS.fetch(new Request(new URL("/nav.js", url), request));
+    }
+
+    if (url.pathname.startsWith("/data/")) {
+      // Missing data files would otherwise fall back to index.html with 200 OK.
+      const asset = await env.ASSETS.fetch(request);
+      if (asset.status === 200 && asset.headers.get("Content-Type")?.includes("text/html")) {
+        return new Response("파일을 찾을 수 없습니다.", {
+          status: 404,
+          headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }
+        });
+      }
+      return asset;
     }
 
     return env.ASSETS.fetch(request);

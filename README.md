@@ -24,7 +24,7 @@
 
 ## 거리 측정의 범위
 
-브라우저 위치 권한을 허용하면 등록 좌표가 있는 목적지까지 근사 직선거리를 계산합니다. 목적지 목록은 좌표가 등록되지 않은 주차장을 “좌표 확인 필요 · 지도에서 수동 선택”으로 표시합니다. 이런 목적지에서 개략 선택판으로 얻는 숫자는 사용자가 찍은 위치를 기준으로 한 참고값이며 실제 주차장 좌표·출입구까지의 거리가 아닙니다. 전체 목적지 자동 계산에 필요한 `data/parking-coordinates.json`은 `.gitignore` 대상입니다. Kakao REST 지오코딩과 좌표 검수가 끝난 55행 파일이 있을 때 `scripts/deploy-pages.ps1`이 이를 일시적으로 `public/data/`에 복사해 Pages 정적 asset으로 포함하고, 배포 뒤 복사본을 삭제합니다. 파일이 없거나 55행이 아니면 좌표 없는 상태로 배포하고 임의 좌표는 만들지 않습니다. 주소 대표점은 공식 지도와 대조해 검수해야 하며 위치 정보는 서버에 저장하지 않습니다.
+브라우저 위치 권한을 허용하면 등록 좌표가 있는 목적지까지 근사 직선거리를 계산합니다. 목적지 목록은 좌표가 등록되지 않은 주차장을 “좌표 확인 필요 · 지도에서 수동 선택”으로 표시합니다. 이런 목적지에서 개략 선택판으로 얻는 숫자는 사용자가 찍은 위치를 기준으로 한 참고값이며 실제 주차장 좌표·출입구까지의 거리가 아닙니다. 전체 목적지 자동 계산에 쓰는 `data/parking-coordinates.json`은 저장소에 들어 있고 정적 파일로 함께 배포됩니다. 좌표는 공공데이터포털 [전국주차장정보표준데이터](https://www.data.go.kr/data/15012896/standard.do)의 천안도시공사 자료(데이터기준일자 2026-11-18)에서 가져왔고, 곳마다 사이트 주소의 구·동(읍·면) 안에 있는지 행정동 경계와 OpenStreetMap 역지오코딩으로 확인했습니다. 공식 자료에 좌표가 없는 곳은 `unverified` 목록에 남기고 좌표를 만들지 않습니다. 주소 대표점은 공식 지도와 대조해 검수해야 하며 위치 정보는 서버에 저장하지 않습니다.
 
 ## 개발 및 실행
 
@@ -34,11 +34,13 @@
 npm start
 ```
 
-기본 주소는 `http://127.0.0.1:8780/`입니다. 문의 API는 Node.js 내장 `node:sqlite`로 `data/inquiries.sqlite`에 저장합니다. Cloudflare 공개 사이트는 Pages Functions/Worker와 D1을 사용합니다. 로컬 SQLite 파일은 Git에 포함하지 않습니다.
+기본 주소는 `http://127.0.0.1:8780/`입니다. 디자인은 `style.css`에서 고치고, 고친 뒤 `npm run build:css`를 실행해 페이지가 실제로 읽는 `style.min.css`와 `charging.min.css`를 다시 만들어 함께 커밋하세요. 문의 API는 Node.js 내장 `node:sqlite`로 `data/inquiries.sqlite`에 저장합니다. Cloudflare 공개 사이트는 Pages Functions/Worker와 D1을 사용합니다. 로컬 SQLite 파일은 Git에 포함하지 않습니다.
 
 ```text
 index.html                         주차장 찾기 메인 화면
 style.css                          공통·반응형 디자인과 모션
+style.min.css                      페이지가 읽는 압축 스타일 (style.css에서 생성)
+charging.min.css                   충전소 페이지 전용 스타일 (style.css에서 생성)
 script.js                          주차장 데이터, 검색·필터·즐겨찾기
 nav.js                             공통 메뉴 렌더링
 server.mjs                         로컬 서버와 SQLite 문의 API
@@ -56,7 +58,7 @@ geocode-kakao.mjs                   Kakao REST 지오코딩 도구
 
 ## 배포
 
-GitHub 저장소는 [Sarah888828/Hello-World](https://github.com/Sarah888828/Hello-World)이며 배포 대상은 Cloudflare Pages의 `hello-world` 프로젝트입니다. 최신 좌표 파일을 포함해 배포하려면 PowerShell에서 `./scripts/deploy-pages.ps1`을 실행하세요. 스크립트는 55개 검수 좌표가 있을 때만 정적 asset으로 포함합니다. 좌표 파일이 없으면 경고를 내고, 해당 데이터 없이 정상적으로 배포합니다. 좌표 파일 준비 없이 직접 `wrangler pages deploy`를 실행하면 무시된 JSON은 배포되지 않습니다.
+GitHub 저장소는 [Sarah888828/Hello-World](https://github.com/Sarah888828/Hello-World)이며 배포 대상은 Cloudflare Pages의 `hello-world` 프로젝트입니다. GitHub에 연결돼 있어 `main`에 들어간 커밋이 자동으로 배포되고, PR 가지는 미리보기 주소가 생깁니다. 직접 배포할 때는 PowerShell에서 `./scripts/deploy-pages.ps1`을 실행하면 좌표 파일의 건수를 확인한 뒤 배포합니다.
 
 검색엔진 설정은 `robots.txt`와 `sitemap.xml`을 사용합니다. 현재 사이트 도메인은 `https://hello-world-e90.pages.dev/`입니다. 사이트맵과 robots 파일을 수정할 때는 이 주소와 공개 페이지 경로가 일치하는지 확인하세요.
 
