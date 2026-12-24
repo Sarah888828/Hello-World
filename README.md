@@ -34,11 +34,13 @@
 npm start
 ```
 
-기본 주소는 `http://127.0.0.1:8780/`입니다. 문의 API는 Node.js 내장 `node:sqlite`로 `data/inquiries.sqlite`에 저장합니다. Cloudflare 공개 사이트는 Pages Functions/Worker와 D1을 사용합니다. 로컬 SQLite 파일은 Git에 포함하지 않습니다.
+기본 주소는 `http://127.0.0.1:8780/`입니다. 디자인은 `style.css`에서 고치고, 고친 뒤 `npm run build:css`를 실행해 페이지가 실제로 읽는 `style.min.css`와 `charging.min.css`를 다시 만들어 함께 커밋하세요. 문의 API는 Node.js 내장 `node:sqlite`로 `data/inquiries.sqlite`에 저장합니다. Cloudflare 공개 사이트는 Pages Functions/Worker와 D1을 사용합니다. 로컬 SQLite 파일은 Git에 포함하지 않습니다.
 
 ```text
 index.html                         주차장 찾기 메인 화면
 style.css                          공통·반응형 디자인과 모션
+style.min.css                      페이지가 읽는 압축 스타일 (style.css에서 생성)
+charging.min.css                   충전소 페이지 전용 스타일 (style.css에서 생성)
 script.js                          주차장 데이터, 검색·필터·즐겨찾기
 nav.js                             공통 메뉴 렌더링
 server.mjs                         로컬 서버와 SQLite 문의 API
